@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import { ArrowRight, Play } from 'lucide-react';
 import Image from 'next/image';
+import Link from 'next/link';
 
 export default function Hero() {
   return (
@@ -12,24 +13,20 @@ export default function Hero() {
         relative
         min-h-screen
         overflow-hidden
-       bg-[#050B14]
-      pt-32
-  "
+        bg-[#050B14]
+        pt-32
+      "
     >
       {/* Background Image */}
-
       <Image
         src="/Images/Hero-Drone.png"
         alt="Kane Drone Services aerial drone"
         fill
         priority
-        className="
-        object-cover
-        "
+        className="object-cover"
       />
 
       {/* Dark Overlay */}
-
       <div className="absolute inset-0 bg-[#050B14]/75" />
 
       <div className="absolute inset-0 bg-gradient-to-r from-[#050B14] via-[#050B14]/80 to-transparent" />
@@ -38,34 +35,32 @@ export default function Hero() {
 
       <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-cyan-500/10 blur-[180px] rounded-full" />
 
-      {/* Blue Glow */}
-
+      {/* Bottom Gradient */}
       <div
         className="
-        absolute
-        inset-0
-        bg-gradient-to-t
-        from-[#050B14]
-        via-transparent
-        to-transparent
+          absolute
+          inset-0
+          bg-gradient-to-t
+          from-[#050B14]
+          via-transparent
+          to-transparent
         "
       />
 
       {/* Content */}
-
       <div
         className="
-        relative
-        z-10
-        max-w-7xl
-        mx-auto
-        px-6
-        grid
-        lg:grid-cols-2
-        items-center
-        gap-20
-        min-h-[90vh]
-          "
+          relative
+          z-10
+          max-w-7xl
+          mx-auto
+          px-6
+          grid
+          lg:grid-cols-2
+          items-center
+          gap-20
+          min-h-[90vh]
+        "
       >
         <motion.div
           initial={{
@@ -79,17 +74,15 @@ export default function Hero() {
           transition={{
             duration: 1,
           }}
-          className="
-          max-w-3xl
-          "
+          className="max-w-3xl"
         >
           <p
             className="
-            text-blue-400
-            tracking-[0.4em]
-            uppercase
-            text-sm
-            mb-5
+              text-blue-400
+              tracking-[0.4em]
+              uppercase
+              text-sm
+              mb-5
             "
           >
             Kane Drone Services LLC
@@ -97,25 +90,25 @@ export default function Hero() {
 
           <h1
             className="
-               text-white
-                 text-5xl
-                 md:text-7xl
-                 lg:text-8xl
-                 font-black
-                 leading-[1.05]
-                 tracking-tight
-                "
+              text-white
+              text-5xl
+              md:text-7xl
+              lg:text-8xl
+              font-black
+              leading-[1.05]
+              tracking-tight
+            "
           >
             Elevating
             <span
               className="
-    bg-gradient-to-r
-    from-blue-400
-    via-cyan-300
-    to-blue-500
-    bg-clip-text
-    text-transparent
-    "
+                bg-gradient-to-r
+                from-blue-400
+                via-cyan-300
+                to-blue-500
+                bg-clip-text
+                text-transparent
+              "
             >
               {' '}
               Perspectives.
@@ -126,11 +119,11 @@ export default function Hero() {
 
           <p
             className="
-            mt-6
-            text-gray-300
-            text-lg
-            max-w-xl
-            leading-relaxed
+              mt-6
+              text-gray-300
+              text-lg
+              max-w-xl
+              leading-relaxed
             "
           >
             Professional aerial photography, video production, inspections, and
@@ -139,48 +132,52 @@ export default function Hero() {
 
           <div
             className="
-            flex
-            flex-wrap
-            gap-5
-            mt-10
+              flex
+              flex-wrap
+              gap-5
+              mt-10
             "
           >
-            <button
+            {/* Request Quote */}
+            <Link
+              href="#contact"
               className="
-              flex
-              items-center
-              gap-2
-              bg-blue-500
-              hover:bg-blue-600
-              text-white
-              px-7
-              py-3
-              rounded-full
-              transition
+                flex
+                items-center
+                gap-2
+                bg-blue-500
+                hover:bg-blue-600
+                text-white
+                px-7
+                py-3
+                rounded-full
+                transition
               "
             >
               Request Quote
               <ArrowRight size={18} />
-            </button>
+            </Link>
 
-            <button
+            {/* View Services */}
+            <Link
+              href="#services"
               className="
-              flex
-              items-center
-              gap-2
-              border
-              border-white/30
-              text-white
-              px-7
-              py-3
-              rounded-full
-              hover:bg-white/10
-              transition
+                flex
+                items-center
+                gap-2
+                border
+                border-white/30
+                text-white
+                px-7
+                py-3
+                rounded-full
+                hover:bg-white/10
+                transition
               "
             >
               <Play size={18} />
               View Services
-            </button>
+            </Link>
           </div>
         </motion.div>
       </div>
