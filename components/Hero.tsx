@@ -1,29 +1,25 @@
-"use client";
+'use client';
 
-import { motion } from "framer-motion";
-import Image from "next/image";
-import { ArrowRight, Play } from "lucide-react";
-
+import { motion } from 'framer-motion';
+import { ArrowRight, Play } from 'lucide-react';
+import Image from 'next/image';
 
 export default function Hero() {
-
   return (
-
-      <section
-        id="home"
-        className="
+    <section
+      id="home"
+      className="
         relative
         min-h-screen
         overflow-hidden
        bg-[#050B14]
       pt-32
   "
->
-
+    >
       {/* Background Image */}
 
       <Image
-        src="/Images/Hero-drone.png"
+        src="/Images/Hero-Drone.png"
         alt="Kane Drone Services aerial drone"
         fill
         priority
@@ -32,17 +28,15 @@ export default function Hero() {
         "
       />
 
-
       {/* Dark Overlay */}
 
-<div className="absolute inset-0 bg-[#050B14]/75" />
+      <div className="absolute inset-0 bg-[#050B14]/75" />
 
-<div className="absolute inset-0 bg-gradient-to-r from-[#050B14] via-[#050B14]/80 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#050B14] via-[#050B14]/80 to-transparent" />
 
-<div className="absolute top-20 right-0 w-[700px] h-[700px] bg-blue-500/10 blur-[180px] rounded-full" />
+      <div className="absolute top-20 right-0 w-[700px] h-[700px] bg-blue-500/10 blur-[180px] rounded-full" />
 
-<div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-cyan-500/10 blur-[180px] rounded-full" />
-
+      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-cyan-500/10 blur-[180px] rounded-full" />
 
       {/* Blue Glow */}
 
@@ -57,11 +51,9 @@ export default function Hero() {
         "
       />
 
-
-
       {/* Content */}
 
-        <div
+      <div
         className="
         relative
         z-10
@@ -75,30 +67,22 @@ export default function Hero() {
         min-h-[90vh]
           "
       >
-
         <motion.div
-
           initial={{
-            opacity:0,
-            y:40
+            opacity: 0,
+            y: 40,
           }}
-
           animate={{
-            opacity:1,
-            y:0
+            opacity: 1,
+            y: 0,
           }}
-
           transition={{
-            duration:1
+            duration: 1,
           }}
-
           className="
           max-w-3xl
           "
-
         >
-
-
           <p
             className="
             text-blue-400
@@ -111,10 +95,8 @@ export default function Hero() {
             Kane Drone Services LLC
           </p>
 
-
-
-             <h1
-              className="
+          <h1
+            className="
                text-white
                  text-5xl
                  md:text-7xl
@@ -123,12 +105,10 @@ export default function Hero() {
                  leading-[1.05]
                  tracking-tight
                 "
-    >
-
-  Elevating
-
-  <span
-    className="
+          >
+            Elevating
+            <span
+              className="
     bg-gradient-to-r
     from-blue-400
     via-cyan-300
@@ -136,17 +116,13 @@ export default function Hero() {
     bg-clip-text
     text-transparent
     "
-  >
-    {" "}Perspectives.
-  </span>
-
-  <br />
-
-  Delivering Results.
-
-</h1>
-
-
+            >
+              {' '}
+              Perspectives.
+            </span>
+            <br />
+            Delivering Results.
+          </h1>
 
           <p
             className="
@@ -157,15 +133,9 @@ export default function Hero() {
             leading-relaxed
             "
           >
-
-            Professional aerial photography,
-            video production, inspections, and
-            mapping solutions powered by
-            advanced drone technology.
-
+            Professional aerial photography, video production, inspections, and
+            mapping solutions powered by advanced drone technology.
           </p>
-
-
 
           <div
             className="
@@ -175,8 +145,6 @@ export default function Hero() {
             mt-10
             "
           >
-
-
             <button
               className="
               flex
@@ -191,15 +159,9 @@ export default function Hero() {
               transition
               "
             >
-
               Request Quote
-
-              <ArrowRight size={18}/>
-
+              <ArrowRight size={18} />
             </button>
-
-
-
 
             <button
               className="
@@ -216,25 +178,12 @@ export default function Hero() {
               transition
               "
             >
-
-              <Play size={18}/>
-
+              <Play size={18} />
               View Services
-
             </button>
-
-
-
           </div>
-
-
         </motion.div>
-
-
       </div>
-
-
     </section>
-
   );
 }
