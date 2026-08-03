@@ -16,22 +16,26 @@ export default function Contact() {
 
   const [loading, setLoading] = useState(false);
 
-  const handleChange = (e) => {
+  const handleChange = (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >,
+  ) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,
     });
   };
 
-  const sendEmail = async (e) => {
+  const sendEmail = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     setLoading(true);
 
     try {
       await emailjs.send(
-        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
-        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID,
+        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
+        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!,
         {
           name: formData.name,
           email: formData.email,
@@ -40,7 +44,7 @@ export default function Contact() {
           message: formData.message,
           time: new Date().toLocaleString(),
         },
-        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY,
+        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!,
       );
 
       alert('✅ Quote request sent successfully!');
@@ -52,7 +56,7 @@ export default function Contact() {
         service: '',
         message: '',
       });
-    } catch (error) {
+    } catch (error: any) {
       console.error('========== EMAILJS ERROR ==========');
       console.log(error);
       console.log('Status:', error.status);
@@ -60,9 +64,9 @@ export default function Contact() {
       console.log('===================================');
 
       alert(`Error ${error.status}: ${error.text}`);
+    } finally {
+      setLoading(false);
     }
-
-    setLoading(false);
   };
 
   return (
